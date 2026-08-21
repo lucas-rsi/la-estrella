@@ -1,0 +1,28 @@
+{% extends 'produtos/base.html'%}
+{% block title %}
+Lista de produtos
+{% endblock %}
+
+{% block content %}
+
+<table>
+    <tr>
+        <th>Id</th>
+        <th>Nome</th>
+        <th>Descrição</th>
+        <th>Preço</th>
+        <th>Estoque</th>
+        <th>Criado em</th>
+    </tr>
+    {% for produto in produtos %}
+        <tr>
+            <td>{{ produto.id }}</td>
+            <td>{{ produto.nome }}</td>
+            <td>{{ produto.descricao }}</td>
+            <td>{{ produto.preco }}</td>
+            <td>{{ produto.estoque }}</td>
+            <td>{{ produto.criado_em | date:"d/m/Y H:i"}}</td>
+        </tr>
+    {% endfor %}
+</table>
+{% endblock %}
